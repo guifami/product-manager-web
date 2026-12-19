@@ -1,0 +1,20 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "${PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      target: api
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/products"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
