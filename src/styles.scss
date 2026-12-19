@@ -1,4 +1,41 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: mat.$blue-palette,
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  --mat-sys-primary: #3f51b5;
+  --mat-sys-surface: #fff;
+  --mat-sys-surface-container-low: #fff;
+  --mat-sys-surface-container-high: #fff;
+
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: #3f51b5,
+      container-text-color: #fff,
+    )
+  );
+}
+
+body {
+  margin: 0;
+  background: #fafafa;
+  color: #1d1d1f;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.danger {
+  @include mat.button-overrides(
+    (
+      filled-container-color: #d32f2f,
+      filled-label-text-color: #fff,
+    )
+  );
+}

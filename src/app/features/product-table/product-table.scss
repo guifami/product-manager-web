@@ -1,0 +1,35 @@
+mat-form-field {
+  width: 100%;
+}
+
+.table {
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 16%);
+  overflow: hidden;
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 860px;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.edit {
+  color: #3f51b5;
+}
+
+.remove {
+  color: #d32f2f;
+}
+
+.empty {
+  padding: 24px 16px;
+}

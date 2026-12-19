@@ -1,0 +1,26 @@
+mat-dialog-content {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px !important;
+}
+
+fieldset {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  color: #1d1d1f;
+  font-weight: 500;
+}
+
+mat-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+mat-error {
+  font-size: 12px;
+}

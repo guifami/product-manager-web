@@ -1,23 +1,31 @@
 {
-  "productList": [
-    {
-      "productName": "Macbook Pro M1",
-      "category": "Eletrônicos",
-      "freshness": "Novo",
-      "price": 21300,
-      "comment": "Vendo este lindo Macbook Pro M1 Ultra 64 Gb RAM ",
-      "date": "2022-05-11T03:00:00.000Z",
-      "id": 1
-    }
-  ],
-  "comments": [
+  "products": [
     {
       "id": 1,
-      "body": "some comment",
-      "postId": 1
+      "name": "Macbook Pro M1",
+      "category": "Eletrônicos",
+      "condition": "Novo",
+      "date": "2022-05-11",
+      "price": 21300,
+      "comment": "Vendo este lindo Macbook Pro M1 Ultra 64 Gb RAM"
+    },
+    {
+      "id": 2,
+      "name": "Mousepad XXL",
+      "category": "Eletrônicos",
+      "condition": "Usado",
+      "date": "2022-05-12",
+      "price": 259.9,
+      "comment": "Pouco uso, sem marcas"
+    },
+    {
+      "id": 3,
+      "name": "Cabo coiled",
+      "category": "Eletrônicos",
+      "condition": "Reformado",
+      "date": "2022-05-13",
+      "price": 89.9,
+      "comment": "Conector trocado"
     }
-  ],
-  "profile": {
-    "name": "typicode"
-  }
+  ]
 }

@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>
+  {{ product ? 'Altere um produto já existente' : 'Adicione um novo produto' }}
+</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline">
+      <mat-label>Nome do produto</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error>Informe o nome.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Categoria do produto</mat-label>
+      <mat-select formControlName="category">
+        @for (category of categories; track category) {
+          <mat-option [value]="category">{{ category }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha a categoria.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Data</mat-label>
+      <input matInput type="date" formControlName="date" />
+      <mat-error>Informe a data.</mat-error>
+    </mat-form-field>
+    <fieldset>
+      <legend>Estado do produto</legend>
+      <mat-radio-group formControlName="condition" aria-label="Estado do produto">
+        @for (condition of conditions; track condition) {
+          <mat-radio-button [value]="condition">{{ condition }}</mat-radio-button>
+        }
+      </mat-radio-group>
+      @if (form.controls.condition.touched && form.controls.condition.invalid) {
+        <mat-error>Escolha o estado.</mat-error>
+      }
+    </fieldset>
+    <mat-form-field appearance="outline">
+      <mat-label>Preço (R$)</mat-label>
+      <input matInput type="number" min="0" step="0.01" formControlName="price" />
+      <mat-error>Informe um preço a partir de zero.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Comentário</mat-label>
+      <textarea matInput rows="2" formControlName="comment"></textarea>
+      <mat-error>Escreva um comentário.</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton="filled" class="danger" type="button" mat-dialog-close>Fechar</button>
+    <button matButton="filled" type="submit">{{ product ? 'Alterar' : 'Salvar' }}</button>
+  </mat-dialog-actions>
+</form>

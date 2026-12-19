@@ -1,0 +1,12 @@
+<mat-toolbar>
+  <mat-icon>supervised_user_circle</mat-icon>
+  <h1>Gerenciador de produtos</h1>
+  <button matButton="filled" class="danger" (click)="add()">Adicionar produto</button>
+</mat-toolbar>
+<main>
+  <app-product-table
+    [products]="store.products()"
+    (edited)="edit($event)"
+    (removed)="remove($event)"
+  />
+</main>
